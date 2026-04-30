@@ -42,7 +42,7 @@ const seed = async () => {
             { name: 'Sarah Williams', email: 'sarah@dealer.com', password: hashedPassword, role: 'lot_helper' },
             { name: 'Tom Davis', email: 'tom@dealer.com', password: hashedPassword, role: 'sales_agent' },
             { name: 'Lisa Chen', email: 'lisa@dealer.com', password: hashedPassword, role: 'sales_agent' },
-            { name: 'James Wilson', email: 'james@dealer.com', password: hashedPassword, role: 'supervisor' },
+            { name: 'James Wilson', email: 'james@dealer.com', password: hashedPassword, role: 'manager' },
         ]);
         console.log(`Created ${users.length} users`);
 
@@ -279,7 +279,7 @@ const seed = async () => {
         console.log('  Lot Helper:   sarah@dealer.com / password123');
         console.log('  Sales Agent:  tom@dealer.com / password123');
         console.log('  Sales Agent:  lisa@dealer.com / password123');
-        console.log('  Supervisor:   james@dealer.com / password123');
+        console.log('  Manager:   james@dealer.com / password123');
 
         process.exit(0);
     } catch (error) {

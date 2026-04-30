@@ -48,27 +48,27 @@ export const sendLotReadyNotification = async (
 };
 
 export const sendMajorDamageNotification = async (
-    supervisorEmail: string,
-    supervisorName: string,
+    managerEmail: string,
+    managerName: string,
     vehicleInfo: string,
     damageDescription: string,
     severity: string
 ): Promise<void> => {
     const client = getResend();
     if (!client) {
-        console.log('[Email] Skipped: Resend not configured. Would notify', supervisorEmail);
+        console.log('[Email] Skipped: Resend not configured. Would notify', managerEmail);
         return;
     }
 
     try {
         await client.emails.send({
             from: fromEmail(),
-            to: supervisorEmail,
+            to: managerEmail,
             subject: `⚠️ Major Damage Report: ${vehicleInfo}`,
             html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #dc2626;">Major Damage Report Filed</h2>
-          <p>Hi ${supervisorName},</p>
+          <p>Hi ${managerName},</p>
           <p>A <strong>${severity}</strong> damage report has been filed:</p>
           <div style="background: #fef2f2; padding: 16px; border-radius: 8px; margin: 16px 0; border-left: 4px solid #dc2626;">
             <p style="margin: 0 0 8px 0; font-weight: bold;">${vehicleInfo}</p>
@@ -79,7 +79,7 @@ export const sendMajorDamageNotification = async (
         </div>
       `,
         });
-        console.log(`[Email] Major damage notification sent to ${supervisorEmail}`);
+        console.log(`[Email] Major damage notification sent to ${managerEmail}`);
     } catch (error) {
         console.error('[Email] Failed to send damage notification:', error);
     }

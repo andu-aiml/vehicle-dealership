@@ -78,7 +78,7 @@ const RegisterPage: React.FC = () => {
                         >
                             <option value="lot_helper">Lot Helper</option>
                             <option value="sales_agent">Sales Agent</option>
-                            <option value="supervisor">Supervisor</option>
+                            <option value="manager">Manager</option>
                         </select>
                     </div>
 

@@ -22,7 +22,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 
 router.post(
     '/',
     authenticate,
-    authorize('lot_helper', 'supervisor'),
+    authorize('lot_helper', 'manager'),
     validate([
         body('vin').trim().notEmpty().withMessage('VIN is required'),
         body('make').trim().notEmpty().withMessage('Make is required'),
@@ -219,7 +219,7 @@ router.get(
     }
 );
 
-// PATCH /api/vehicles/:id - Update vehicle fields (supervisor for pricing)
+// PATCH /api/vehicles/:id - Update vehicle fields (manager for pricing)
 router.patch(
     '/:id',
     authenticate,
@@ -233,9 +233,9 @@ router.patch(
 
             const { listPrice, ...otherFields } = req.body;
 
-            // Only supervisors can set pricing
-            if (listPrice !== undefined && req.user!.role !== 'supervisor') {
-                res.status(403).json({ error: 'Only supervisors can set pricing' });
+            // Only managers can set pricing
+            if (listPrice !== undefined && req.user!.role !== 'manager') {
+                res.status(403).json({ error: 'Only managers can set pricing' });
                 return;
             }
 
@@ -486,7 +486,7 @@ router.get(
 router.post(
     '/:id/handoff',
     authenticate,
-    authorize('lot_helper', 'sales_agent', 'supervisor'),
+    authorize('lot_helper', 'sales_agent', 'manager'),
     validate([
         body('toUserId').notEmpty().withMessage('Target user ID is required'),
         body('reason').trim().notEmpty().withMessage('Reason is required'),
@@ -543,7 +543,7 @@ router.post(
 router.post(
     '/:id/reserve',
     authenticate,
-    authorize('sales_agent', 'supervisor'),
+    authorize('sales_agent', 'manager'),
     validate([
         body('customerName').trim().notEmpty().withMessage('Customer name is required'),
         body('customerPhone').trim().notEmpty().withMessage('Customer phone is required'),
@@ -602,6 +602,10 @@ router.post(
                 changedAt: new Date(),
             });
 
+            // Email notification to customer
+            const vehicleInfo = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+            sendReservationReadyNotification(customer.email, customer.name, vehicleInfo);
+
             res.status(201).json({
                 message: 'Vehicle reserved successfully',
                 reservation,
@@ -619,7 +623,7 @@ router.post(
 router.post(
     '/:id/sell',
     authenticate,
-    authorize('sales_agent', 'supervisor'),
+    authorize('sales_agent', 'manager'),
     validate([
         body('finalPrice').isFloat({ min: 0 }).withMessage('Final price is required'),
         body('customerName').trim().notEmpty().withMessage('Customer name is required'),
@@ -691,9 +695,6 @@ router.post(
                 changedAt: new Date(),
             });
 
-            // Email notification to customer
-            const vehicleInfo = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
-            sendReservationReadyNotification(customer.email, customer.name, vehicleInfo);
 
             res.json({
                 message: 'Vehicle marked as sold',
@@ -711,7 +712,7 @@ router.post(
 router.post(
     '/:id/handover',
     authenticate,
-    authorize('sales_agent', 'supervisor'),
+    authorize('sales_agent', 'manager'),
     async (req: AuthRequest, res: Response): Promise<void> => {
         try {
             const vehicle = await Vehicle.findById(req.params.id);

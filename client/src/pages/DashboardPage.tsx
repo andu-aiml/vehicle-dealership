@@ -78,7 +78,7 @@ const DashboardPage: React.FC = () => {
                     <h1 className="page-title">Inventory</h1>
                     <p className="page-subtitle">Manage your vehicle inventory</p>
                 </div>
-                {(user?.role === 'lot_helper' || user?.role === 'supervisor') && (
+                {(user?.role === 'lot_helper' || user?.role === 'manager') && (
                     <button className="btn btn-primary" onClick={() => navigate('/vehicles/add')}>
                         + Add Vehicle
                     </button>

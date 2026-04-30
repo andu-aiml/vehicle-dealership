@@ -252,17 +252,17 @@ const VehicleDetailPage: React.FC = () => {
                     {validTransitions.length > 0 && (
                         <button className="btn btn-primary btn-sm" onClick={() => setShowStatusModal(true)}>Change Status</button>
                     )}
-                    {(user?.role === 'lot_helper' || user?.role === 'supervisor') && (
+                    {(user?.role === 'lot_helper' || user?.role === 'manager') && (
                         <button className="btn btn-warning btn-sm" onClick={() => setShowDamageModal(true)}>Report Damage</button>
                     )}
                     <button className="btn btn-secondary btn-sm" onClick={() => setShowHandoffModal(true)}>Transfer Custody</button>
-                    {vehicle.status === 'listed' && (user?.role === 'sales_agent' || user?.role === 'supervisor') && (
+                    {vehicle.status === 'listed' && (user?.role === 'sales_agent' || user?.role === 'manager') && (
                         <button className="btn btn-success btn-sm" onClick={() => setShowReserveModal(true)}>Reserve</button>
                     )}
-                    {(vehicle.status === 'reserved' || vehicle.status === 'listed') && (user?.role === 'sales_agent' || user?.role === 'supervisor') && (
+                    {(vehicle.status === 'reserved' || vehicle.status === 'listed') && (user?.role === 'sales_agent' || user?.role === 'manager') && (
                         <button className="btn btn-success btn-sm" onClick={() => setShowSellModal(true)}>Mark Sold</button>
                     )}
-                    {vehicle.status === 'sold' && (user?.role === 'sales_agent' || user?.role === 'supervisor') && (
+                    {vehicle.status === 'sold' && (user?.role === 'sales_agent' || user?.role === 'manager') && (
                         <button className="btn btn-primary btn-sm" onClick={handleHandover} disabled={actionLoading}>Hand Over</button>
                     )}
                 </div>
@@ -359,7 +359,7 @@ const VehicleDetailPage: React.FC = () => {
                 <div className="card">
                     <div className="card-header">
                         <h3 className="card-title">Damage Reports ({damageReports.length})</h3>
-                        {(user?.role === 'lot_helper' || user?.role === 'supervisor') && (
+                        {(user?.role === 'lot_helper' || user?.role === 'manager') && (
                             <button className="btn btn-warning btn-sm" onClick={() => setShowDamageModal(true)}>+ Report Damage</button>
                         )}
                     </div>
@@ -386,7 +386,7 @@ const VehicleDetailPage: React.FC = () => {
                                             {d.status === 'in-repair' && (
                                                 <button className="btn btn-success btn-sm" onClick={() => handleUpdateDamageStatus(d._id, 'repaired')}>Mark Repaired</button>
                                             )}
-                                            {user?.role === 'supervisor' && d.status !== 'written-off' && d.status !== 'repaired' && (
+                                            {user?.role === 'manager' && d.status !== 'written-off' && d.status !== 'repaired' && (
                                                 <button className="btn btn-danger btn-sm" onClick={() => handleUpdateDamageStatus(d._id, 'written-off')}>Write Off</button>
                                             )}
                                         </div>

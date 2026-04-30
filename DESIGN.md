@@ -62,7 +62,7 @@ The schema is designed around a vehicle lifecycle management system with append-
 | name | String | Required |
 | email | String | Unique, lowercase, indexed |
 | password | String | bcrypt hashed |
-| role | Enum | lot_helper \| sales_agent \| supervisor |
+| role | Enum | lot_helper \| sales_agent \| manager |
 | timestamps | Auto | createdAt, updatedAt |
 
 **Indexes**: `{ email: 1 }`, `{ role: 1 }`
@@ -82,7 +82,7 @@ The schema is designed around a vehicle lifecycle management system with append-
 | source | Enum | auction, trade-in, private-seller, wholesale |
 | acquisitionPrice | Number | Min 0 |
 | acquisitionDate | Date | |
-| listPrice | Number | Supervisor-only field |
+| listPrice | Number | Manager-only field |
 | status | Enum | 8 lifecycle states |
 | currentHolderId | ObjectId → User | Denormalized for read perf |
 | photos | [String] | Cloudinary URLs or data URIs |

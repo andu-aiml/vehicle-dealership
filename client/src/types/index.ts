@@ -2,7 +2,7 @@ export interface User {
     id: string;
     name: string;
     email: string;
-    role: 'lot_helper' | 'sales_agent' | 'supervisor';
+    role: 'lot_helper' | 'sales_agent' | 'manager';
 }
 
 export interface Vehicle {

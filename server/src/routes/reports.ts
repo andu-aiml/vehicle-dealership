@@ -11,7 +11,7 @@ const router = Router();
 router.get(
     '/time-to-sale',
     authenticate,
-    authorize('supervisor', 'sales_agent'),
+    authorize('manager', 'sales_agent'),
     async (req: AuthRequest, res: Response): Promise<void> => {
         try {
             const sales = await Sale.find().populate({
@@ -55,7 +55,7 @@ router.get(
 router.get(
     '/damage-cost',
     authenticate,
-    authorize('supervisor'),
+    authorize('manager'),
     async (req: AuthRequest, res: Response): Promise<void> => {
         try {
             const damageReports = await DamageReport.find({

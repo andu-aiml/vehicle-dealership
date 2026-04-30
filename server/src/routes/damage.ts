@@ -19,7 +19,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 
 router.post(
     '/vehicles/:vehicleId/damage',
     authenticate,
-    authorize('lot_helper', 'supervisor'),
+    authorize('lot_helper', 'manager'),
     upload.array('photos', 5),
     validate([
         body('location').notEmpty().withMessage('Damage location is required'),
@@ -79,14 +79,14 @@ router.post(
                 attribution,
             });
 
-            // Email: notify supervisor for major/severe damage
+            // Email: notify manager for major/severe damage
             if (severity === 'major' || severity === 'severe') {
-                const supervisors = await User.find({ role: 'supervisor' });
+                const managers = await User.find({ role: 'manager' });
                 const vehicleInfo = `${vehicle.year} ${vehicle.make} ${vehicle.model} (${vehicle.vin})`;
-                for (const supervisor of supervisors) {
+                for (const manager of managers) {
                     sendMajorDamageNotification(
-                        supervisor.email,
-                        supervisor.name,
+                        manager.email,
+                        manager.name,
                         vehicleInfo,
                         description,
                         severity
@@ -123,9 +123,9 @@ router.patch(
                 return;
             }
 
-            // Only supervisors can write-off damage
-            if (req.body.status === 'written-off' && req.user!.role !== 'supervisor') {
-                res.status(403).json({ error: 'Only supervisors can write off damage' });
+            // Only managers can write-off damage
+            if (req.body.status === 'written-off' && req.user!.role !== 'manager') {
+                res.status(403).json({ error: 'Only managers can write off damage' });
                 return;
             }
 

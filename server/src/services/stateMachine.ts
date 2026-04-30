@@ -15,15 +15,15 @@ const VALID_TRANSITIONS: Record<VehicleStatus, VehicleStatus[]> = {
 
 // Roles allowed to perform transitions
 const TRANSITION_ROLES: Record<string, UserRole[]> = {
-    'acquired->inspecting': ['lot_helper', 'supervisor'],
-    'inspecting->reconditioning': ['lot_helper', 'supervisor'],
-    'inspecting->lot-ready': ['lot_helper', 'supervisor'],
-    'reconditioning->lot-ready': ['lot_helper', 'supervisor'],
-    'lot-ready->listed': ['sales_agent', 'supervisor'],
-    'listed->reserved': ['sales_agent', 'supervisor'],
-    'reserved->sold': ['sales_agent', 'supervisor'],
-    'reserved->listed': ['sales_agent', 'supervisor'],
-    'sold->handed-over': ['sales_agent', 'supervisor'],
+    'acquired->inspecting': ['lot_helper', 'manager'],
+    'inspecting->reconditioning': ['lot_helper', 'manager'],
+    'inspecting->lot-ready': ['lot_helper', 'manager'],
+    'reconditioning->lot-ready': ['lot_helper', 'manager'],
+    'lot-ready->listed': ['sales_agent', 'manager'],
+    'listed->reserved': ['sales_agent', 'manager'],
+    'reserved->sold': ['sales_agent', 'manager'],
+    'reserved->listed': ['sales_agent', 'manager'],
+    'sold->handed-over': ['sales_agent', 'manager'],
 };
 
 const STATUS_ORDER: VehicleStatus[] = [
@@ -40,7 +40,7 @@ export const canPerformTransition = (
     to: VehicleStatus,
     role: UserRole
 ): boolean => {
-    if (role === 'supervisor') return true;
+    if (role === 'manager') return true;
     const key = `${from}->${to}`;
     const allowedRoles = TRANSITION_ROLES[key];
     return allowedRoles?.includes(role) ?? false;

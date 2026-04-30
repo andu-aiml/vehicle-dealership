@@ -30,7 +30,7 @@ A full-stack application for managing a used car dealership's inventory — trac
 ## Features Implemented
 
 ### Must-Have ✅
-- [x] **Authentication & Authorization** — JWT-based auth with role-based access (lot_helper, sales_agent, supervisor)
+- [x] **Authentication & Authorization** — JWT-based auth with role-based access (lot_helper, sales_agent, manager)
 - [x] **Vehicle Inventory** — Full CRUD with VIN, make, model, year, body style, engine type, mileage, etc.
 - [x] **Lifecycle State Machine** — acquired → inspecting → reconditioning → lot-ready → listed → reserved → sold → handed-over
 - [x] **Reservation Auto-Expiry** — 7-day TTL via cron job, auto-returns to "listed"
@@ -45,7 +45,7 @@ A full-stack application for managing a used car dealership's inventory — trac
 
 ### Should-Have ✅
 - [x] **AI Integration** — Marketing copy generation & damage photo analysis via Google Gemini
-- [x] **Email Notifications** — Event-triggered (lot-ready → agent, major damage → supervisor, reservation ready → customer)
+- [x] **Email Notifications** — Event-triggered (lot-ready → agent, major damage → manager, reservation ready → customer)
 - [x] **Reporting** — Average time-to-sale by body style, damage cost per acquisition source
 
 ## Project Structure
@@ -124,7 +124,7 @@ Navigate to http://localhost:5173
 |---|---|---|
 | Lot Helper | mike@dealer.com | password123 |
 | Sales Agent | tom@dealer.com | password123 |
-| Supervisor | james@dealer.com | password123 |
+| Manager | james@dealer.com | password123 |
 
 ## Environment Variables
 
@@ -150,7 +150,7 @@ See `server/.env.example` for the full list:
 - `GET /api/auth/me` — Get current user info
 
 ### Vehicles
-- `POST /api/vehicles` — Create a vehicle (lot_helper, supervisor)
+- `POST /api/vehicles` — Create a vehicle (lot_helper, manager)
 - `GET /api/vehicles` — List vehicles with filters, search, sort, pagination
 - `GET /api/vehicles/:id` — Get vehicle detail with related data
 - `PATCH /api/vehicles/:id` — Update vehicle fields
@@ -184,7 +184,7 @@ See `server/.env.example` for the full list:
 
 3. **Photo storage fallback**: If Cloudinary isn't configured, photos are stored as base64 data URIs in MongoDB. This works for development but would be replaced by proper object storage in production.
 
-4. **State machine permissions**: Supervisors can perform any transition. Lot helpers handle pre-listing transitions; sales agents handle post-listing. This matches the operational reality of a dealership.
+4. **State machine permissions**: Managers can perform any transition. Lot helpers handle pre-listing transitions; sales agents handle post-listing. This matches the operational reality of a dealership.
 
 5. **Damage cost attribution**: Automatically determined at report time based on vehicle status. Post-lot-ready = dealership cost, pre-lot-ready = source chargeback. This is deterministic and non-editable.
 

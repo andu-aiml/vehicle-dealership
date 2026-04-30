@@ -70,7 +70,7 @@ const LoginPage: React.FC = () => {
                     <strong style={{ color: 'var(--text-secondary)' }}>Demo Accounts:</strong><br />
                     Lot Helper: mike@dealer.com<br />
                     Sales Agent: tom@dealer.com<br />
-                    Supervisor: james@dealer.com<br />
+                    Manager: james@dealer.com<br />
                     Password: password123
                 </div>
             </div>

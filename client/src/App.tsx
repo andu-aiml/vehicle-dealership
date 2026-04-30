@@ -40,7 +40,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <NavLink to="/vehicles/add" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             ➕ Add Vehicle
           </NavLink>
-          {(user?.role === 'supervisor' || user?.role === 'sales_agent') && (
+          {(user?.role === 'manager' || user?.role === 'sales_agent') && (
             <NavLink to="/reports" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               📊 Reports
             </NavLink>

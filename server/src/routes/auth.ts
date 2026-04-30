@@ -16,8 +16,8 @@ router.post(
         body('email').isEmail().withMessage('Valid email is required'),
         body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
         body('role')
-            .isIn(['lot_helper', 'sales_agent', 'supervisor'])
-            .withMessage('Role must be lot_helper, sales_agent, or supervisor'),
+            .isIn(['lot_helper', 'sales_agent', 'manager'])
+            .withMessage('Role must be lot_helper, sales_agent, or manager'),
     ]),
     async (req: AuthRequest, res: Response): Promise<void> => {
         try {
@@ -122,7 +122,7 @@ router.get('/me', authenticate, async (req: AuthRequest, res: Response): Promise
     }
 });
 
-// GET /api/auth/users - Supervisor only, for user management
+// GET /api/auth/users - Manager only, for user management
 router.get(
     '/users',
     authenticate,
