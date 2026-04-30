@@ -191,7 +191,7 @@ const VehicleDetailPage: React.FC = () => {
         setAiLoading(true);
         try {
             const res = await aiAPI.describeListing({ vehicleId: id });
-            setAiDescription(res.data.description);
+            setAiDescription(res.data.suggestion?.description);
         } catch (err: any) {
             setAiDescription('AI service unavailable. Please write the description manually.');
         } finally {
@@ -214,9 +214,9 @@ const VehicleDetailPage: React.FC = () => {
 
             setDamageForm(prev => ({
                 ...prev,
-                location: res.data.location || prev.location,
-                severity: res.data.severity || prev.severity,
-                description: res.data.description || prev.description
+                location: res.data.suggestion?.location || prev.location,
+                severity: res.data.suggestion?.severity || prev.severity,
+                description: res.data.suggestion?.description || prev.description
             }));
         } catch (err: any) {
             setDamageForm(prev => ({
