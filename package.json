@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "description": "Used Car Dealership Inventory Management System",
     "scripts": {
-        "install:all": "cd server && npm install && cd ../client && npm install",
+        "install:all": "cd server && npm install --include=dev && cd ../client && npm install --include=dev",
         "build": "cd client && npm run build && cd ../server && npm run build",
         "start": "cd server && npm start",
         "dev": "echo 'Run server and client separately: cd server && npm run dev | cd client && npm run dev'",
