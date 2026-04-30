@@ -42,7 +42,7 @@ router.post(
             const token = jwt.sign(
                 { userId: user._id, role: user.role },
                 process.env.JWT_SECRET || 'fallback_secret',
-                { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+                { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as any }
             );
 
             res.status(201).json({
@@ -87,7 +87,7 @@ router.post(
             const token = jwt.sign(
                 { userId: user._id, role: user.role },
                 process.env.JWT_SECRET || 'fallback_secret',
-                { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+                { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as any }
             );
 
             res.json({
