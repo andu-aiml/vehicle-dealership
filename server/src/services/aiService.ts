@@ -26,7 +26,7 @@ export const generateListingDescription = async (vehicleSpecs: {
         throw new Error('AI service unavailable. GEMINI_API_KEY not configured.');
     }
 
-    const model = ai.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = ai.getGenerativeModel({ model: 'gemini-flash-latest' });
 
     const prompt = `You are a professional automotive copywriter for a used car dealership. Generate a compelling, polished marketing description for this vehicle listing. Keep it between 150-250 words, highlighting key selling points. Be enthusiastic but honest.
 
@@ -61,7 +61,7 @@ export const analyzeDamageFromPhoto = async (
         throw new Error('AI service unavailable. GEMINI_API_KEY not configured.');
     }
 
-    const model = ai.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = ai.getGenerativeModel({ model: 'gemini-flash-latest' });
 
     const prompt = `You are an automotive damage assessment expert. Analyze this vehicle damage photo and provide:
 1. Location: Where on the vehicle is the damage? Use one of these exact values: front-bumper, rear-bumper, hood, trunk, roof, front-left-door, front-right-door, rear-left-door, rear-right-door, front-left-fender, front-right-fender, rear-left-quarter, rear-right-quarter, windshield, rear-window, left-mirror, right-mirror, front-left-wheel, front-right-wheel, rear-left-wheel, rear-right-wheel, interior-dashboard, interior-seats, interior-console, undercarriage, engine-bay, other
