@@ -41,6 +41,7 @@ const LoginPage: React.FC = () => {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="Enter your email"
+                            autoComplete="username"
                             required
                         />
                     </div>
@@ -53,6 +54,7 @@ const LoginPage: React.FC = () => {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Enter your password"
+                            autoComplete="current-password"
                             required
                         />
                     </div>
