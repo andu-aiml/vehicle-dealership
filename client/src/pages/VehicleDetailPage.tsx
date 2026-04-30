@@ -199,6 +199,35 @@ const VehicleDetailPage: React.FC = () => {
         }
     };
 
+    const handleAIDamageTriage = async () => {
+        if (!damageForm.photos || damageForm.photos.length === 0) {
+            setError('Please select a photo first to analyze');
+            return;
+        }
+
+        setAiLoading(true);
+        try {
+            const formData = new FormData();
+            formData.append('photo', damageForm.photos[0]);
+
+            const res = await aiAPI.damageFromPhoto(formData);
+
+            setDamageForm(prev => ({
+                ...prev,
+                location: res.data.location || prev.location,
+                severity: res.data.severity || prev.severity,
+                description: res.data.description || prev.description
+            }));
+        } catch (err: any) {
+            setDamageForm(prev => ({
+                ...prev,
+                description: prev.description ? prev.description + '\n(AI service unavailable. Please fill manually.)' : '(AI service unavailable. Please enter details manually.)'
+            }));
+        } finally {
+            setAiLoading(false);
+        }
+    };
+
     const handlePhotoUpload = async () => {
         if (!photoFiles || photoFiles.length === 0) return;
         setUploadingPhotos(true);
@@ -541,8 +570,19 @@ const VehicleDetailPage: React.FC = () => {
                                 <textarea className="form-textarea" value={damageForm.description} onChange={(e) => setDamageForm({ ...damageForm, description: e.target.value })} placeholder="Describe the damage..." required />
                             </div>
                             <div className="form-group">
-                                <label className="form-label">Photos</label>
-                                <input type="file" multiple accept="image/*" onChange={(e) => setDamageForm({ ...damageForm, photos: e.target.files })} />
+                                <label className="form-label">Photos (Select a photo to use AI triage)</label>
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                                    <input type="file" multiple accept="image/*" onChange={(e) => setDamageForm({ ...damageForm, photos: e.target.files })} />
+                                    <button
+                                        type="button"
+                                        className="btn"
+                                        style={{ background: 'var(--accent-color)', color: 'white', padding: '6px 12px', borderRadius: '4px', border: 'none', cursor: 'pointer' }}
+                                        onClick={handleAIDamageTriage}
+                                        disabled={aiLoading || !damageForm.photos || damageForm.photos.length === 0}
+                                    >
+                                        {aiLoading ? 'Analyzing...' : '✨ AI Auto-Fill from Photo'}
+                                    </button>
+                                </div>
                             </div>
                             <div className="modal-actions">
                                 <button type="button" className="btn btn-secondary" onClick={() => setShowDamageModal(false)}>Cancel</button>
